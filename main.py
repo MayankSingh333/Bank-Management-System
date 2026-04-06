@@ -137,11 +137,12 @@ class Bank:
                  newdata["pin"] == userdata[0] ['pin'] 
 
              newdata['age'] = userdata[0]['age']
+             
              newdata['accountNo.'] = userdata[0]['accountNo.']
              newdata['balance'] = userdata[0]['balance']
 
              if type(newdata['pin']) == str:
-                 newdata['pn'] = int(newdata['pin'])
+                 newdata['pin'] = int(newdata['pin'])
 
              for i in newdata:
                  if newdata[i] == userdata[0][i]:
@@ -149,7 +150,26 @@ class Bank:
                  else:
                      userdata[0][i] = newdata[i]
              Bank.__update()
-             print("details updated succesfully")         
+             print("details updated succesfully")  
+
+
+    def Delete(shelf):
+         accnumber = input("please tell your account number ")
+         pin = int(input("please tell your pin as well "))
+
+         userdata = [i for i in Bank.data if i['accountNo.'] == accnumber and i ['pin'] == pin]
+         if userdata == False:
+             print("Sorry no such data exist ")
+         else:
+             check = input("Press Y if you actually want to delete the account or press N")
+             if check == 'n' or check == "N":
+                 print("bypassed")
+             else:
+                 index = Bank.data.index(userdata[0])
+                 Bank.data.pop(index)
+                 print("account deleted successfully ")
+                 Bank.__update()    
+                            
 
 
 
@@ -180,3 +200,6 @@ if check == 4:
 
 if check == 5:
     user.updatedetails()
+
+if check == 6:
+    user.Delete()
